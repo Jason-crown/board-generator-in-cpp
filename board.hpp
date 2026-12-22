@@ -16,6 +16,7 @@ public:
     void setCell(int x, int y, const std::string& value);
     std::string getCell(int x, int y) const;
     void display() const;
+    void setBoardSize(int w, int h);
 };
 
 
