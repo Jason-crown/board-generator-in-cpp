@@ -14,3 +14,42 @@ Board::~Board() {
     delete[] grid;
 }
 
+void Board::setCell(int x, int y, const std::string& value) {
+    if (x >= 0 && x < width && y >= 0 && y < height) {
+        grid[y][x] = value;
+    }
+}
+
+std::string Board::getCell(int x, int y) const {
+    if (x >= 0 && x < width && y >= 0 && y < height) {
+        return grid[y][x];
+    }
+    return "";
+}
+
+void Board::display() const {
+    for (int i = 0; i < height; ++i) {
+        for (int j = 0; j < width; ++j) {
+            std::cout << grid[i][j] << " ";
+        }
+        std::cout << std::endl;
+    }
+}
+
+void Board::setBoardSize(int w, int h) {
+    // Clean up existing grid
+    for (int i = 0; i < height; ++i) {
+        delete[] grid[i];
+    }
+    delete[] grid;
+
+    // Set new dimensions
+    width = w;
+    height = h;
+
+    // Allocate new grid
+    grid = new std::string*[height];
+    for (int i = 0; i < height; ++i) {
+        grid[i] = new std::string[width];
+    }
+}
