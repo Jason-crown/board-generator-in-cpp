@@ -1,10 +1,12 @@
 CXX      = g++
 CXXFLAGS = -Wall -Wextra -std=c++17
-BOARD = board
 
-all: $(BOARD)
+all: board.exe
 
-board.o: board.cpp board.hpp
+board.exe: main.o board.o
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
+.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
@@ -12,5 +14,5 @@ clean:
 
 run: 
 	./board.exe
-	
+
 PHONY: clean run

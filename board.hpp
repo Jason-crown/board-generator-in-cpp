@@ -2,8 +2,6 @@
 #define BOARD_HPP
 
 #include <string>
-#include <iostream>
-#include <sstream>
 
 class Board {
 private:
