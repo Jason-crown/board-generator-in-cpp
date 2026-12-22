@@ -7,3 +7,10 @@ Board::Board(int w, int h) : width(w), height(h) {
     }
 }
 
+Board::~Board() {
+    for (int i = 0; i < height; ++i) {
+        delete[] grid[i];
+    }
+    delete[] grid;
+}
+
