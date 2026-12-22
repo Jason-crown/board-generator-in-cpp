@@ -12,3 +12,5 @@ BankAccount.o: ../02_headers/BankAccount.cpp ../02_headers/BankAccount.hpp
 
 clean:
 	rm -f *.o smart_pointers.exe
+
+PHONY: clean run
