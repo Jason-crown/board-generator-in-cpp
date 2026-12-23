@@ -16,7 +16,13 @@ public:
     std::string getCell(int x, int y) const;
     void display() const;
     void setBoardSize(int w, int h);
-    void clearBoard(Board& board);
+    void clearBoard(Board& board) {
+        for (int i = 0; i < board.height; ++i) {
+            for (int j = 0; j < board.width; ++j) {
+                board.grid[i][j] = "";
+            }
+        }
+    }
 };
 
 #endif // BOARD_HPP

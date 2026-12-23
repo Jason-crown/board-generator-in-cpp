@@ -53,11 +53,3 @@ void Board::setBoardSize(int w, int h) {
         grid[i] = new std::string[width];
     }
 }
-
-void clearBoard(Board& board) {
-    for (int i = 0; i < board.height; ++i) {
-        for (int j = 0; j < board.width; ++j) {
-            board.grid[i][j] = "";
-        }
-    }
-}
