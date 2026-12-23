@@ -16,10 +16,7 @@ public:
     std::string getCell(int x, int y) const;
     void display() const;
     void setBoardSize(int w, int h);
+    void clearBoard(Board& board);
 };
-
-
-
-
 
 #endif // BOARD_HPP
