@@ -36,6 +36,15 @@ void Board::display() const {
     }
 }
 
+void Board::BorderDisplay() const {
+    for (int i = 0; i < height; ++i) {
+        for (int j = 0; j < width; ++j) {
+            std::cout << grid[i][j] << " ";
+        }
+        std::cout << std::endl;
+    }
+}
+
 void Board::setBoardSize(int w, int h) {
     // Clean up existing grid
     for (int i = 0; i < height; ++i) {
