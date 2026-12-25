@@ -69,13 +69,17 @@ void Board::CleanGrid() {
 }
 
 void Board::setBoardSize(int w, int h) {
-    std::string** old_grid = new std::string*[height];
-    for (int i = 0; i < height; ++i) {
-        old_grid[i] = new std::string[width];
+    int old_width = width;
+    int old_height = height;
+
+    std::string** old_grid = new std::string*[old_height];
+    for (int i = 0; i < old_height; ++i) {
+        old_grid[i] = new std::string[old_width];
     }
+
     // Copy existing data to the old grid
-    for (int i = 0; i < height; ++i) {
-        for (int j = 0; j < width; ++j) {
+    for (int i = 0; i < old_height; ++i) {
+        for (int j = 0; j < old_width; ++j) {
             old_grid[i][j] = grid[i][j];
         }
     }
@@ -92,7 +96,9 @@ void Board::setBoardSize(int w, int h) {
 
     for (int i = 0; i < height; ++i) {
         for (int j = 0; j < width; ++j) {
-            grid[i][j] = old_grid[i][j]; // Initialize new grid cells with old values
+            if (!(i >= old_height || j >= old_width)) { // Only copy values if within the bounds of the old grid
+                grid[i][j] = old_grid[i][j]; // Initialize new grid cells with old values
+            }
         }
     }
 }
