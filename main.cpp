@@ -8,7 +8,7 @@ int main() {
     board.display();
 
     std::cout << "Resizing board to 3x3" << std::endl;
-    board.setBoardSize(1, 1);
+    board.setBoardSize(3, 3);
     board.setCell(0, 0, "A");
     board.setCell(1, 1, "B");
     board.setCell(2, 2, "C");

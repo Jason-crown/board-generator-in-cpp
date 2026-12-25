@@ -60,13 +60,15 @@ void Board::BorderDisplay() const {
     std::cout << "+" << std::endl;
 }
 
-void Board::setBoardSize(int w, int h) {
+void Board::CleanGrid() {
     // Clean up existing grid
     for (int i = 0; i < height; ++i) {
         delete[] grid[i];
     }
     delete[] grid;
+}
 
+void Board::setBoardSize(int w, int h) {
     // Set new dimensions
     width = w;
     height = h;
