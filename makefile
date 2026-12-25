@@ -12,7 +12,7 @@ board.exe: main.o board.o
 clean:
 	del *.o board.exe
 
-run:
-	./board
+run: board.exe
+	./board.exe
 
 PHONY: clean run

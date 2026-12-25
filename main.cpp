@@ -9,6 +9,6 @@ int main() {
 
     std::cout << "Resizing board to 3x3" << std::endl;
     board.setBoardSize(3, 3);
-    board.display();
+    board.BorderDisplay();
     return 0;
 }
