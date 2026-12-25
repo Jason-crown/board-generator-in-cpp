@@ -39,21 +39,25 @@ void Board::display() const {
 void Board::BorderDisplay() const {
     std::cout << "+-";
     for (int j = 0; j < width; ++j) {
-        std::cout << "-";
+        std::cout << "--";
     }
-    std::cout << "-+" << std::endl;
+    std::cout << "+" << std::endl;
     for (int i = 0; i < height; ++i) {
         std::cout << "| ";
         for (int j = 0; j < width; ++j) {
-            std::cout << grid[i][j] << " ";
+            if (grid[i][j].empty()) {
+                std::cout << ". ";
+            } else {
+                std::cout << grid[i][j] << " ";
+            }
         }
         std::cout << "|" << std::endl;
     }
     std::cout << "+-";
     for (int j = 0; j < width; ++j) {
-        std::cout << "-";
+        std::cout << "--";
     }
-    std::cout << "-+" << std::endl;
+    std::cout << "+" << std::endl;
 }
 
 void Board::setBoardSize(int w, int h) {
