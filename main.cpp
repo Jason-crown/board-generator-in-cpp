@@ -12,6 +12,21 @@ int main(int argc, char* argv[]) {
         std::cin >> height;
 
         Board board(width, height);
+
+        std::cout << "Enter cell values (enter 'done' to finish):" << std::endl;
+        for (int y = 0; y < height; ++y) {
+            for (int x = 0; x < width; ++x) {
+                std::string value;
+                std::cout << "Cell (" << x << ", " << y << "): ";
+                std::cin >> value;
+                if (value == "done") {
+                    break;
+                }
+                board.setCell(x, y, value);
+            }
+        }
+        
+
         board.display();
     }
     return 0;
