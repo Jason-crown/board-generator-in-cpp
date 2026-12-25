@@ -69,6 +69,17 @@ void Board::CleanGrid() {
 }
 
 void Board::setBoardSize(int w, int h) {
+    std::string** old_grid = new std::string*[height];
+    for (int i = 0; i < height; ++i) {
+        old_grid[i] = new std::string[width];
+    }
+    // Copy existing data to the old grid
+    for (int i = 0; i < height; ++i) {
+        for (int j = 0; j < width; ++j) {
+            old_grid[i][j] = grid[i][j];
+        }
+    }
+
     // Set new dimensions
     width = w;
     height = h;
@@ -77,5 +88,11 @@ void Board::setBoardSize(int w, int h) {
     grid = new std::string*[height];
     for (int i = 0; i < height; ++i) {
         grid[i] = new std::string[width];
+    }
+
+    for (int i = 0; i < height; ++i) {
+        for (int j = 0; j < width; ++j) {
+            grid[i][j] = old_grid[i][j]; // Initialize new grid cells with old values
+        }
     }
 }

@@ -13,6 +13,7 @@ public:
     Board(int w, int h);
     ~Board();
     void setCell(int x, int y, const std::string& value);
+    void CleanGrid();
     std::string getCell(int x, int y) const;
     void display() const;
     void BorderDisplay() const;
