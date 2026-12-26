@@ -83,7 +83,10 @@ void Board::setBoardSize(int w, int h) {
             old_grid[i][j] = grid[i][j];
         }
     }
-
+    CleanGrid(); // Clean up the old grid
+    for (int i = 0; i < old_height; ++i) {
+        delete[] old_grid[i];
+    }
     // Set new dimensions
     width = w;
     height = h;
