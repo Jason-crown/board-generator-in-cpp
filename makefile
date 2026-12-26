@@ -6,7 +6,7 @@ all: board.exe
 board.exe: main.o board.o
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-.o: %.cpp
+%.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
@@ -15,4 +15,4 @@ clean:
 run: board.exe
 	./board.exe
 
-PHONY: clean run
+.PHONY: clean run
