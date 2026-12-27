@@ -2,31 +2,18 @@
 #include "board.hpp"
 
 void argParser(int argc, char* argv[]) {
-    // check for display type
-    bool displayType = false;
+    // function that takes in command line arguments and parses them then displays the board with the preset values
     if (argc > 1) {
-        for (int i = 1; i < argc; ++i) {
-            std::string arg = argv[i];
-            if (arg == "--border") {
-                displayType = true;
-                break;
-            }
+        int width = std::stoi(argv[1]);
+        int height = std::stoi(argv[2]);
+        Board board(width, height);
+        for (int i = 3; i < argc; i += 3) {
+            int x = std::stoi(argv[i]);
+            int y = std::stoi(argv[i + 1]);
+            std::string value = argv[i + 2];
+            board.setCell(x, y, value);
         }
-    }
-    if (argc > 1) {
-        std::cout << "Preset board input detected: ";
-        for (int i = 1; i < argc; ++i) {
-            std::cout << argv[i] << " ";
-        }
-        if (displayType) {
-            std::cout << "\nDisplaying board with border." << std::endl;
-        } else {
-            std::cout << "\nDisplaying board without border." << std::endl;
-        }
-        std::cout << std::endl;
-    } else {
-        std::cout << "No preset board input provided." << std::endl;
-        return;
+        board.BorderDisplay();
     }
 }
 
