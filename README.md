@@ -25,4 +25,6 @@ board.BorderDisplay();
 | `setCell(x, y, value)` / `getCell(x, y)` | Set or read a cell |
 | `display()` | Print the grid |
 | `BorderDisplay()` | Print the grid with a border (`.` for empty cells) |
-| `setBoardSize(w, h)` | Resize, keeping existing values |
+| `setBoardSize(w, h)` | Resize to an empty board |
+| `setOldBoardSize(w, h)` | Resize, keeping existing values that still fit |
+| `clearBoard(board)` | Empty every cell of `board` |
