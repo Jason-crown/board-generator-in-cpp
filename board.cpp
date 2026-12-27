@@ -73,8 +73,21 @@ void Board::setBoardSize(int w, int h) {
     int old_height = height;
 
     std::string** old_grid = new std::string*[old_height];
+    if (!old_grid) {
+        std::cerr << "Memory allocation failed for old_grid." << std::endl;
+        return;
+    }
     for (int i = 0; i < old_height; ++i) {
         old_grid[i] = new std::string[old_width];
+        if (!old_grid[i]) {
+            std::cerr << "Memory allocation failed for old_grid[" << i << "]." << std::endl;
+            // Clean up previously allocated rows
+            for (int j = 0; j < i; ++j) {
+                delete[] old_grid[j];
+            }
+            delete[] old_grid;
+            return;
+        }
     }
 
     // Copy existing data to the old grid
@@ -95,8 +108,21 @@ void Board::setBoardSize(int w, int h) {
 
     // Allocate new grid
     grid = new std::string*[height];
+    if (!grid) {
+        std::cerr << "Memory allocation failed for grid." << std::endl;
+        return;
+    }
     for (int i = 0; i < height; ++i) {
         grid[i] = new std::string[width];
+        if (!grid[i]) {
+            std::cerr << "Memory allocation failed for grid[" << i << "]." << std::endl;
+            // Clean up previously allocated rows
+            for (int j = 0; j < i; ++j) {
+                delete[] grid[j];
+            }
+            delete[] grid;
+            return;
+        }
     }
 
     for (int i = 0; i < height; ++i) {

@@ -1,7 +1,7 @@
 #include <iostream>
 #include "board.hpp"
 
-void argParser(int argc, char* argv[]) {
+/*void argParser(int argc, char* argv[]) {
     // check for display type
     bool displayType = false;
     if (argc > 1) {
@@ -28,10 +28,11 @@ void argParser(int argc, char* argv[]) {
         std::cout << "No preset board input provided." << std::endl;
         return;
     }
-}
+}*/
 
 int main(int argc, char* argv[]) { // arguments are to input preset boards
-    argParser(argc, argv);
+    //argParser(argc, argv);
+
     Board board(5, 5);
     board.setCell(0, 0, "X");
     board.setCell(1, 3, "O");
