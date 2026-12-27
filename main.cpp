@@ -2,6 +2,17 @@
 #include "board.hpp"
 
 void argParser(int argc, char* argv[]) {
+    // check for display type
+    bool displayType = false;
+    if (argc > 1) {
+        for (int i = 1; i < argc; ++i) {
+            std::string arg = argv[i];
+            if (arg == "--border") {
+                displayType = true;
+                break;
+            }
+        }
+    }
     if (argc > 1) {
         std::cout << "Preset board input detected: ";
         for (int i = 1; i < argc; ++i) {
