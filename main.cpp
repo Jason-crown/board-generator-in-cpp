@@ -38,8 +38,8 @@ int main(int argc, char* argv[]) { // arguments are to input preset boards
     board.setCell(1, 3, "O");
     board.BorderDisplay();
 
-    //board.setBoardSize(7, 7);
-    //board.setCell(2, 2, "X");
-    //board.BorderDisplay();
+    board.setBoardSize(7, 7);
+    board.setCell(2, 2, "X");
+    board.BorderDisplay();
     return 0;
 }
