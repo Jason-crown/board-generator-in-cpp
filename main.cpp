@@ -18,9 +18,15 @@ void argParser(int argc, char* argv[]) {
         for (int i = 1; i < argc; ++i) {
             std::cout << argv[i] << " ";
         }
+        if (displayType) {
+            std::cout << "\nDisplaying board with border." << std::endl;
+        } else {
+            std::cout << "\nDisplaying board without border." << std::endl;
+        }
         std::cout << std::endl;
     } else {
         std::cout << "No preset board input provided." << std::endl;
+        return;
     }
 }
 
