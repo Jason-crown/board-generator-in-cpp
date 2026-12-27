@@ -13,8 +13,14 @@ void argParser(int argc, char* argv[]) {
             std::string value = argv[i + 2];
             board.setCell(x, y, value);
         }
-        board.BorderDisplay();
+        // checks wich display function to use based on the command line arguments
+        if (argc > 3) {
+            board.display();
+        } else {
+            board.BorderDisplay();
+        }
     }
+
 }
 
 int main(int argc, char* argv[]) { // arguments are to input preset boards
