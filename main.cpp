@@ -1,38 +1,35 @@
 #include <iostream>
 #include "board.hpp"
 #include <fstream>
+void fileParser(const std::string& filePath) {
+    std::ifstream inputFile(filePath);
+    if (!inputFile.is_open()) {
+        std::cerr << "Error: Could not open file " << filePath << std::endl;
+        return;
+    }
+
+    int width, height;
+    inputFile >> width >> height;
+    Board board(width, height);
+
+    int x, y;
+    std::string value;
+    while (inputFile >> x >> y >> value) {
+        board.setCell(x, y, value);
+    }
+
+    // Display the board based on the last argument
+    board.display();
+
+    inputFile.close();
+}
 
 void argParser(int argc, char* argv[]) {
     // Check if the command line argument is a file path
-    if (argc > 1) {
-        std::string filePath = argv[1];
-        std::ifstream inputFile(filePath);
-        if (inputFile.is_open()) {
-            int width, height;
-            inputFile >> width >> height;
-            Board board(width, height);
-
-            int x, y;
-            std::string value;
-            while (inputFile >> x >> y >> value) {
-                board.setCell(x, y, value);
-            }
-
-            // Display the board based on the last argument
-            std::string lastArg = argv[argc - 1];
-            if (lastArg == "border") {
-                board.BorderDisplay();
-            } else {
-                board.display();
-            }
-
-            inputFile.close();
-            return; // Exit after processing the file
-        } else {
-            std::cerr << "Error: Could not open file " << filePath << std::endl;
-        }
+    if (argc > 1 && std::string(argv[1]).find(".txt") != std::string::npos) {
+        fileParser(argv[1]);
+        return;
     }
-
     // function that takes in command line arguments and parses them then displays the board with the preset values
     if (argc > 1) {
         int width = std::stoi(argv[1]);
