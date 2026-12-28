@@ -12,6 +12,27 @@ make clean  # removes build files
 
 Requires `g++` with C++17.
 
+## Command-line input
+
+Pass a board as arguments: width, height, then `x y value` triples. End with `border` to draw a border.
+
+```sh
+board.exe 3 3 0 0 X 1 1 O border
+```
+
+Or pass a `.txt` file in the same layout:
+
+```sh
+board.exe board.txt
+```
+
+```text
+3 3
+0 0 X
+1 1 O
+border
+```
+
 ## Usage
 
 ```cpp
