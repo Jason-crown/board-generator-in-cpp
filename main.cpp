@@ -65,18 +65,5 @@ void argParser(int argc, char* argv[]) {
 
 int main(int argc, char* argv[]) { // arguments are to input preset boards
     argParser(argc, argv);
-
-    // Example usage of Board class
-    Board board(5, 5);
-    board.setCell(0, 0, "X");
-    board.setCell(1, 3, "O");
-    board.BorderDisplay();
-
-    board.setBoardSize(7, 7);
-    board.setCell(2, 2, "X");
-    board.BorderDisplay();
-
-    board.setOldBoardSize(3, 3);
-    board.BorderDisplay();
     return 0;
 }
