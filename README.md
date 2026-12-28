@@ -14,6 +14,8 @@ Requires `g++` with C++17.
 
 ## Command-line input
 
+Run with no arguments to see a usage message.
+
 Pass a board as arguments: width, height, then `x y value` triples. End with `border` to draw a border.
 
 ```sh
