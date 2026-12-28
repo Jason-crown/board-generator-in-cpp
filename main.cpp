@@ -20,6 +20,7 @@ void fileParser(const std::string& filePath) {
 
     // Display the board based on the last argument
     std::string lastArg;
+    inputFile.clear(); // reset the error state left when the loop hit "border"
     inputFile >> lastArg;
     if (lastArg == "border") {
         board.BorderDisplay();
@@ -61,6 +62,7 @@ void argParser(int argc, char* argv[]) {
 int main(int argc, char* argv[]) { // arguments are to input preset boards
     argParser(argc, argv);
 
+    // Example usage of Board class
     Board board(5, 5);
     board.setCell(0, 0, "X");
     board.setCell(1, 3, "O");
