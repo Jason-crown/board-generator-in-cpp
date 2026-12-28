@@ -19,7 +19,13 @@ void fileParser(const std::string& filePath) {
     }
 
     // Display the board based on the last argument
-    board.display();
+    std::string lastArg;
+    inputFile >> lastArg;
+    if (lastArg == "border") {
+        board.BorderDisplay();
+    } else {
+        board.display();
+    }
 
     inputFile.close();
 }
