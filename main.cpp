@@ -38,6 +38,10 @@ void argParser(int argc, char* argv[]) {
         return;
     }
     // function that takes in command line arguments and parses them then displays the board with the preset values
+    if (argc == 2) {
+        std::cerr << "Error: expected a width and a height" << std::endl;
+        return;
+    }
     if (argc > 1) {
         int width = std::stoi(argv[1]);
         int height = std::stoi(argv[2]);
