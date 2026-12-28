@@ -32,6 +32,13 @@ void fileParser(const std::string& filePath) {
 }
 
 void argParser(int argc, char* argv[]) {
+    // No input: show how to use the program
+    if (argc == 1) {
+        std::cout << "Usage:\n"
+                  << "  board.exe width height [x y value ...] [border]\n"
+                  << "  board.exe file.txt\n";
+        return;
+    }
     // Check if the command line argument is a file path
     if (argc > 1 && std::string(argv[1]).find(".txt") != std::string::npos) {
         fileParser(argv[1]);
