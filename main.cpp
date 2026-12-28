@@ -7,14 +7,14 @@ void argParser(int argc, char* argv[]) {
         int width = std::stoi(argv[1]);
         int height = std::stoi(argv[2]);
         Board board(width, height);
-        for (int i = 3; i < argc; i += 3) {
+        for (int i = 3; i < argc - 1; i += 3) {
             int x = std::stoi(argv[i]);
             int y = std::stoi(argv[i + 1]);
             std::string value = argv[i + 2];
             board.setCell(x, y, value);
         }
         // checks wich display function to use based on the command line arguments
-        if ((argc > 3) && (std::string(argv[3]) == "border")) {
+        if (std::string(argv[argc - 1]) == "border") {
             board.BorderDisplay();
         } else {
             board.display();  
