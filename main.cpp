@@ -1,7 +1,14 @@
 #include <iostream>
 #include "board.hpp"
+#include <fstream>
 
 void argParser(int argc, char* argv[]) {
+    // Check if the command line argument is a file path
+    if (argc > 1) {
+        std::string filePath = argv[1];
+        std::ifstream inputFile(filePath);
+    }
+
     // function that takes in command line arguments and parses them then displays the board with the preset values
     if (argc > 1) {
         int width = std::stoi(argv[1]);
